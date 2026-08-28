@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYOCV — CV-mu Layak Dilirik HRD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#081221;
+    --navy-900:#0c1a30;
+    --navy-800:#122544;
+    --navy-700:#1b3462;
+    --navy-600:#254480;
+    --gold-600:#a9791a;
+    --gold-500:#c9a227;
+    --gold-400:#ddbd57;
+    --gold-100:#f6ecc9;
+    --cream:#f8f5ee;
+    --paper:#ffffff;
+    --ink-900:#0e1620;
+    --ink-700:#2b3646;
+    --slate-600:#5b6b82;
+    --slate-400:#93a2b8;
+    --line-dark:rgba(255,255,255,0.12);
+    --line-light:rgba(14,22,32,0.10);
+    --radius-lg:22px;
+    --radius-md:14px;
+    --radius-sm:8px;
+    --shadow-soft:0 20px 50px -25px rgba(8,18,33,0.35);
+    --shadow-card:0 10px 30px -18px rgba(8,18,33,0.25);
+    --ff-display:'Poppins',sans-serif;
+    --ff-body:'Inter',sans-serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--ff-body);
+    color:var(--ink-900);
+    background:var(--cream);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none;}
+  h1,h2,h3,h4{font-family:var(--ff-display); line-height:1.15; letter-spacing:-0.01em;}
+
+  :focus-visible{
+    outline:3px solid var(--gold-500);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  .eyebrow{
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-600);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:20px; height:2px;
+    background:var(--gold-500);
+    display:inline-block;
+  }
+  .section{
+    padding:96px 0;
+  }
+  .section-head{
+    max-width:640px;
+    margin-bottom:52px;
+  }
+  .section-head.center{
+    margin-left:auto; margin-right:auto; text-align:center;
+  }
+  .section-head h2{
+    font-size:clamp(28px,3.6vw,40px);
+    color:var(--navy-900);
+    margin-top:14px;
+  }
+  .section-head p{
+    margin-top:16px;
+    color:var(--slate-600);
+    font-size:16.5px;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-weight:600;
+    font-size:15px;
+    padding:15px 28px;
+    border-radius:100px;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+    white-space:nowrap;
+  }
+  .btn-gold{
+    background:linear-gradient(180deg,var(--gold-400),var(--gold-500));
+    color:var(--navy-950);
+    box-shadow:0 14px 30px -12px rgba(201,162,39,0.55);
+  }
+  .btn-gold:hover{ transform:translateY(-2px); box-shadow:0 18px 36px -12px rgba(201,162,39,0.7); }
+  .btn-outline-light{
+    background:transparent;
+    color:var(--paper);
+    border:1.5px solid rgba(255,255,255,0.35);
+  }
+  .btn-outline-light:hover{ background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.6); }
+  .btn-outline-navy{
+    background:transparent;
+    color:var(--navy-900);
+    border:1.5px solid rgba(14,22,32,0.2);
+  }
+  .btn-outline-navy:hover{ background:rgba(14,22,32,0.05); border-color:var(--navy-700); }
+  .btn-block{ width:100%; }
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:sticky; top:0; z-index:100;
+    background:rgba(8,18,33,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .nav-inner{
+    max-width:1180px; margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--ff-display); font-weight:700; font-size:20px; color:var(--paper);
+  }
+  .brand .mark{
+    width:34px; height:34px; border-radius:9px;
+    background:linear-gradient(160deg,var(--gold-400),var(--gold-600));
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--ff-display); font-weight:800; font-size:15px; color:var(--navy-950);
+  }
+  .nav-links{
+    display:flex; align-items:center; gap:32px;
+    font-size:14.5px; font-weight:500; color:rgba(255,255,255,0.72);
+  }
+  .nav-links a{ transition:color .15s ease; }
+  .nav-links a:hover{ color:var(--gold-400); }
+  .nav-cta{ display:flex; align-items:center; gap:14px; }
+  .nav-toggle{ display:none; color:var(--paper); font-size:26px; }
+
+  @media (max-width:880px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:block; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(1100px 500px at 82% -10%, rgba(201,162,39,0.16), transparent 60%),
+      linear-gradient(180deg, var(--navy-950), var(--navy-900) 60%, var(--navy-900));
+    color:var(--paper);
+    padding:88px 0 110px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero-copy h1{
+    font-size:clamp(34px,5vw,54px);
+    margin-top:18px;
+    color:var(--paper);
+  }
+  .hero-copy h1 em{
+    font-style:normal;
+    background:linear-gradient(180deg,var(--gold-400),var(--gold-500));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero-copy p.lead{
+    margin-top:20px;
+    font-size:17.5px;
+    color:rgba(255,255,255,0.72);
+    max-width:520px;
+  }
+  .hero-cta{
+    margin-top:34px;
+    display:flex; flex-wrap:wrap; gap:14px;
+  }
+  .hero-stats{
+    margin-top:48px;
+    display:flex; gap:38px; flex-wrap:wrap;
+  }
+  .hero-stats .stat b{
+    display:block;
+    font-family:var(--ff-display); font-size:26px; color:var(--gold-400);
+  }
+  .hero-stats .stat span{
+    font-size:13px; color:rgba(255,255,255,0.55);
+  }
+
+  /* Signature visual: CV ATS-scan card */
+  .scan-card{
+    position:relative;
+    background:var(--paper);
+    border-radius:var(--radius-lg);
+    padding:26px;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,0.55);
+    max-width:380px;
+    margin-left:auto;
+    transform:rotate(1.2deg);
+  }
+  .scan-card .doc-top{
+    display:flex; align-items:center; gap:12px;
+    padding-bottom:16px; border-bottom:1px solid var(--line-light);
+  }
+  .doc-avatar{
+    width:44px; height:44px; border-radius:50%;
+    background:linear-gradient(160deg,var(--navy-700),var(--navy-900));
+  }
+  .doc-lines{ flex:1; }
+  .doc-line{ height:8px; border-radius:4px; background:#e6e2d6; margin-bottom:7px; }
+  .doc-line.w60{ width:60%; }
+  .doc-line.w40{ width:40%; background:#efe7c8; }
+  .doc-body{ margin-top:18px; display:grid; gap:10px; }
+  .doc-block{ height:10px; border-radius:4px; background:#eceae3; }
+  .doc-block.w90{ width:90%; }
+  .doc-block.w70{ width:70%; }
+  .doc-block.w80{ width:80%; }
+  .doc-block.w50{ width:50%; }
+  .doc-section-title{ height:9px; width:34%; border-radius:4px; background:var(--navy-800); margin-top:16px; margin-bottom:2px; }
+
+  .scan-line{
+    position:absolute; left:14px; right:14px; height:3px;
+    background:linear-gradient(90deg, transparent, var(--gold-500), transparent);
+    box-shadow:0 0 16px 3px rgba(201,162,39,0.55);
+    animation:scanMove 3.2s ease-in-out infinite;
+  }
+  @keyframes scanMove{
+    0%{ top:64px; opacity:0; }
+    8%{ opacity:1; }
+    50%{ top:340px; opacity:1; }
+    58%{ opacity:0; }
+    100%{ top:340px; opacity:0; }
+  }
+  .stamp{
+    position:absolute; right:-14px; bottom:-14px;
+    width:118px; height:118px; border-radius:50%;
+    background:var(--paper);
+    border:3px solid var(--gold-500);
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    transform:rotate(-14deg) scale(0);
+    box-shadow:0 18px 30px -12px rgba(0,0,0,0.4);
+    animation:stampIn 3.2s ease-in-out infinite;
+  }
+  .stamp span{
+    font-family:var(--ff-display); font-weight:800; font-size:12.5px;
+    letter-spacing:0.03em; color:var(--gold-600); line-height:1.2;
+  }
+  @keyframes stampIn{
+    0%{ transform:rotate(-14deg) scale(0); }
+    55%{ transform:rotate(-14deg) scale(0); }
+    66%{ transform:rotate(-14deg) scale(1.15); }
+    74%{ transform:rotate(-14deg) scale(0.95); }
+    82%{ transform:rotate(-14deg) scale(1.05); }
+    90%,100%{ transform:rotate(-14deg) scale(1); }
+  }
+  .float-badge{
+    position:absolute;
+    background:var(--paper);
+    border-radius:14px;
+    padding:12px 16px;
+    box-shadow:var(--shadow-card);
+    display:flex; align-items:center; gap:10px;
+    font-size:13px; font-weight:600; color:var(--ink-900);
+  }
+  .float-badge.b1{ top:-6%; left:-8%; }
+  .float-badge.b2{ bottom:8%; left:-14%; }
+  .float-badge .dot{ width:8px; height:8px; border-radius:50%; background:#2f9e5c; }
+
+  @media (max-width:940px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .scan-card{ margin:60px auto 0; transform:none; }
+    .float-badge{ display:none; }
+  }
+
+  /* ---------- VALUE PROP ---------- */
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+  }
+  .value-card{
+    background:var(--paper);
+    border-radius:var(--radius-md);
+    padding:30px 24px;
+    box-shadow:var(--shadow-card);
+    border:1px solid var(--line-light);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .value-card:hover{ transform:translateY(-6px); box-shadow:0 24px 40px -20px rgba(8,18,33,0.28); }
+  .value-icon{
+    width:48px; height:48px; border-radius:12px;
+    background:linear-gradient(160deg,var(--navy-800),var(--navy-950));
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:18px;
+  }
+  .value-card h3{ font-size:17px; color:var(--navy-900); margin-bottom:8px; }
+  .value-card p{ font-size:14.5px; color:var(--slate-600); }
+
+  @media (max-width:920px){ .value-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .value-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- CARA KERJA ---------- */
+  .process{
+    background:var(--navy-950);
+    color:var(--paper);
+  }
+  .process .section-head p{ color:rgba(255,255,255,0.62); }
+  .process .section-head h2{ color:var(--paper); }
+  .process-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    position:relative;
+  }
+  .process-step{
+    padding:0 20px 0 0;
+    position:relative;
+  }
+  .process-step .num{
+    font-family:var(--ff-display); font-weight:800; font-size:15px;
+    color:var(--gold-400);
+    border:1px solid rgba(221,189,87,0.4);
+    width:38px; height:38px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:20px;
+  }
+  .process-step h3{ font-size:16.5px; margin-bottom:8px; }
+  .process-step p{ font-size:14px; color:rgba(255,255,255,0.6); }
+  .process-step::after{
+    content:"";
+    position:absolute; top:19px; left:56px; right:-4px;
+    height:1px;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,0.25) 0 6px, transparent 6px 12px);
+  }
+  .process-step:last-child::after{ display:none; }
+
+  @media (max-width:860px){
+    .process-grid{ grid-template-columns:1fr 1fr; row-gap:36px; }
+    .process-step::after{ display:none; }
+  }
+  @media (max-width:560px){ .process-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- PORTFOLIO ---------- */
+  .folio-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .folio-card{
+    background:var(--paper);
+    border-radius:var(--radius-md);
+    border:1px solid var(--line-light);
+    overflow:hidden;
+    box-shadow:var(--shadow-card);
+  }
+  .folio-stage{
+    position:relative;
+    height:280px;
+    background:var(--navy-950);
+    padding:26px;
+    overflow:hidden;
+  }
+  .mini-doc{
+    background:var(--paper);
+    border-radius:10px;
+    padding:16px;
+    height:100%;
+    transition:opacity .35s ease, transform .35s ease;
+  }
+  .mini-doc.after{ position:absolute; inset:26px; opacity:0; transform:translateY(8px); pointer-events:none; }
+  .folio-card.show-after .mini-doc.before{ opacity:0; transform:translateY(-8px); }
+  .folio-card.show-after .mini-doc.after{ opacity:1; transform:translateY(0); pointer-events:auto; }
+
+  .mini-doc.before .doc-line{ background:#dcdcdc; }
+  .mini-doc.before .m-row{ display:flex; gap:8px; margin-bottom:9px; }
+  .mini-doc.before .m-block{ height:9px; border-radius:3px; background:#e2e2e2; }
+  .mini-doc.before .m-block.dark{ background:#c8c8c8; }
+  .mini-doc.before .m-photo{ width:34px; height:34px; border-radius:6px; background:#bfbfbf; flex-shrink:0; }
+  .mini-doc.before .messy1{ width:70%; }
+  .mini-doc.before .messy2{ width:45%; }
+  .mini-doc.before .messy3{ width:88%; }
+  .mini-doc.before .messy4{ width:60%; }
+  .mini-doc.before .messy5{ width:35%; }
+
+  .mini-doc.after .m-head{ display:flex; align-items:center; gap:10px; padding-bottom:12px; border-bottom:2px solid var(--gold-500); margin-bottom:12px; }
+  .mini-doc.after .m-photo{ width:36px; height:36px; border-radius:50%; background:var(--navy-800); flex-shrink:0; }
+  .mini-doc.after .m-name{ height:9px; width:55%; background:var(--navy-900); border-radius:3px; margin-bottom:6px; }
+  .mini-doc.after .m-role{ height:7px; width:35%; background:var(--gold-400); border-radius:3px; }
+  .mini-doc.after .m-sec{ height:7px; width:28%; background:var(--navy-700); border-radius:3px; margin:12px 0 8px; }
+  .mini-doc.after .m-line{ height:6px; border-radius:3px; background:#eceae3; margin-bottom:6px; }
+  .mini-doc.after .m-line.w95{ width:95%; }
+  .mini-doc.after .m-line.w80{ width:80%; }
+  .mini-doc.after .m-line.w65{ width:65%; }
+
+  .folio-tag{
+    position:absolute; top:16px; left:16px;
+    background:var(--gold-500); color:var(--navy-950);
+    font-size:11px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+    padding:5px 10px; border-radius:100px; z-index:2;
+  }
+  .folio-info{ padding:20px 22px 24px; }
+  .folio-info h4{ font-family:var(--ff-display); font-size:15.5px; color:var(--navy-900); margin-bottom:4px; }
+  .folio-info p{ font-size:13.5px; color:var(--slate-600); margin-bottom:14px; }
+  .folio-toggle{
+    font-size:13px; font-weight:600; color:var(--navy-800);
+    border:1px solid var(--line-light); border-radius:100px;
+    padding:9px 16px; display:inline-flex; align-items:center; gap:8px;
+    transition:background .15s ease;
+  }
+  .folio-toggle:hover{ background:var(--cream); }
+  .folio-toggle .ico{ transition:transform .25s ease; }
+  .folio-card.show-after .folio-toggle .ico{ transform:rotate(180deg); }
+
+  @media (max-width:920px){ .folio-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:640px){ .folio-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- PRICING ---------- */
+  .price-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+    align-items:start;
+  }
+  .price-card{
+    background:var(--paper);
+    border-radius:var(--radius-lg);
+    border:1px solid var(--line-light);
+    padding:34px 30px;
+    box-shadow:var(--shadow-card);
+  }
+  .price-card.featured{
+    background:linear-gradient(180deg,var(--navy-900),var(--navy-950));
+    color:var(--paper);
+    border-color:var(--gold-500);
+    transform:translateY(-14px);
+    box-shadow:0 30px 60px -20px rgba(8,18,33,0.45);
+    position:relative;
+  }
+  .price-badge{
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+    background:linear-gradient(180deg,var(--gold-400),var(--gold-500));
+    color:var(--navy-950); font-size:12px; font-weight:700;
+    padding:6px 16px; border-radius:100px; white-space:nowrap;
+  }
+  .price-name{ font-size:13px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--gold-600); }
+  .price-card.featured .price-name{ color:var(--gold-400); }
+  .price-amount{ font-family:var(--ff-display); font-size:36px; font-weight:700; margin:12px 0 4px; color:var(--navy-900); }
+  .price-card.featured .price-amount{ color:var(--paper); }
+  .price-amount span{ font-size:14px; font-weight:500; color:var(--slate-600); }
+  .price-card.featured .price-amount span{ color:rgba(255,255,255,0.55); }
+  .price-desc{ font-size:14px; color:var(--slate-600); margin-bottom:24px; }
+  .price-card.featured .price-desc{ color:rgba(255,255,255,0.65); }
+  .price-list{ display:grid; gap:12px; margin-bottom:28px; }
+  .price-list li{ display:flex; gap:10px; font-size:14.5px; align-items:flex-start; }
+  .price-list .check{ flex-shrink:0; margin-top:2px; }
+
+  @media (max-width:920px){
+    .price-grid{ grid-template-columns:1fr; max-width:420px; margin:0 auto; }
+    .price-card.featured{ transform:none; order:-1; }
+  }
+
+  /* ---------- TESTIMONI ---------- */
+  .testi-band{ background:var(--navy-950); color:var(--paper); }
+  .testi-band .section-head h2{ color:var(--paper); }
+  .testi-band .section-head p{ color:rgba(255,255,255,0.6); }
+  .testi-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .testi-card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:var(--radius-md);
+    padding:26px;
+  }
+  .stars{ color:var(--gold-400); font-size:14px; letter-spacing:2px; margin-bottom:14px; }
+  .testi-card p.quote{ font-size:14.5px; color:rgba(255,255,255,0.82); margin-bottom:20px; }
+  .testi-person{ display:flex; align-items:center; gap:12px; }
+  .testi-avatar{
+    width:38px; height:38px; border-radius:50%;
+    background:linear-gradient(160deg,var(--gold-400),var(--gold-600));
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--ff-display); font-weight:700; font-size:13px; color:var(--navy-950);
+    flex-shrink:0;
+  }
+  .testi-person .name{ font-size:14px; font-weight:600; }
+  .testi-person .role{ font-size:12.5px; color:rgba(255,255,255,0.5); }
+
+  @media (max-width:920px){ .testi-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:640px){ .testi-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- FAQ ---------- */
+  .faq-list{ max-width:760px; margin:0 auto; display:grid; gap:14px; }
+  .faq-item{
+    background:var(--paper);
+    border:1px solid var(--line-light);
+    border-radius:var(--radius-md);
+    overflow:hidden;
+  }
+  .faq-q{
+    width:100%;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 24px;
+    font-weight:600; font-size:15.5px; color:var(--navy-900);
+    text-align:left;
+  }
+  .faq-q .plus{
+    font-size:20px; color:var(--gold-600); flex-shrink:0; margin-left:16px;
+    transition:transform .25s ease;
+  }
+  .faq-item.open .faq-q .plus{ transform:rotate(45deg); }
+  .faq-a{
+    max-height:0; overflow:hidden;
+    transition:max-height .3s ease;
+    padding:0 24px;
+  }
+  .faq-a p{ font-size:14.5px; color:var(--slate-600); padding-bottom:20px; }
+  .faq-item.open .faq-a{ max-height:220px; }
+
+  /* ---------- CTA BANNER ---------- */
+  .cta-banner{
+    background:linear-gradient(120deg,var(--navy-900),var(--navy-950));
+    border-radius:var(--radius-lg);
+    padding:56px 48px;
+    display:flex; align-items:center; justify-content:space-between; gap:32px;
+    color:var(--paper);
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-banner::before{
+    content:"";
+    position:absolute; right:-60px; top:-60px;
+    width:240px; height:240px; border-radius:50%;
+    background:radial-gradient(circle, rgba(201,162,39,0.28), transparent 70%);
+  }
+  .cta-banner h3{ font-size:26px; color:var(--paper); max-width:440px; }
+  .cta-banner p{ margin-top:10px; color:rgba(255,255,255,0.65); font-size:15px; }
+  @media (max-width:760px){
+    .cta-banner{ flex-direction:column; text-align:center; padding:40px 28px; }
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--navy-950);
+    color:rgba(255,255,255,0.6);
+    padding:64px 0 28px;
+  }
+  .foot-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:40px;
+    border-bottom:1px solid var(--line-dark);
+  }
+  .foot-brand p{ margin-top:14px; font-size:14px; max-width:280px; color:rgba(255,255,255,0.5); }
+  .foot-social{ display:flex; gap:10px; margin-top:20px; }
+  .foot-social a{
+    width:36px; height:36px; border-radius:50%;
+    border:1px solid rgba(255,255,255,0.18);
+    display:flex; align-items:center; justify-content:center;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .foot-social a:hover{ background:rgba(255,255,255,0.08); border-color:var(--gold-500); }
+  .foot-col h5{
+    font-size:12.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+    color:rgba(255,255,255,0.85); margin-bottom:16px;
+  }
+  .foot-col ul{ display:grid; gap:10px; font-size:14px; }
+  .foot-col a:hover{ color:var(--gold-400); }
+  .foot-bottom{
+    padding-top:26px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-size:13px; color:rgba(255,255,255,0.4);
+  }
+  @media (max-width:860px){
+    .foot-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:560px){
+    .foot-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- FLOATING WA ---------- */
+  .wa-float{
+    position:fixed; right:22px; bottom:22px; z-index:200;
+    width:60px; height:60px; border-radius:50%;
+    background:#25D366;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 14px 30px -8px rgba(0,0,0,0.4);
+  }
+  .wa-float::before{
+    content:"";
+    position:absolute; inset:0; border-radius:50%;
+    box-shadow:0 0 0 0 rgba(37,211,102,0.55);
+    animation:waPulse 2.4s ease-out infinite;
+  }
+  @keyframes waPulse{
+    0%{ box-shadow:0 0 0 0 rgba(37,211,102,0.55); }
+    100%{ box-shadow:0 0 0 22px rgba(37,211,102,0); }
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+    .reveal{ opacity:1; transform:none; }
+  }
+
+  @media (max-width:640px){
+    .section{ padding:64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand"><span class="mark">AY</span>AYOCV</a>
+    <nav class="nav-links">
+      <a href="#kenapa">Kenapa Kami</a>
+      <a href="#portofolio">Portofolio</a>
+      <a href="#harga">Harga</a>
+      <a href="#testimoni">Testimoni</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="https://wa.me/6281234567890" class="btn btn-gold" style="padding:11px 22px; font-size:14px;">Konsultasi Gratis</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Jasa Penulisan CV & Karier Profesional</span>
+      <h1>Bersama AYOCV, <em>CV-mu Layak Dilirik HRD</em></h1>
+      <p class="lead">Kami tidak hanya membuat CV — kami membuka pintu karier impianmu. CV, Cover Letter, dan LinkedIn Profile yang ditulis langsung oleh praktisi HRD dan penulis karier bersertifikasi, siap lolos sistem ATS perusahaan.</p>
+      <div class="hero-cta">
+        <a href="https://wa.me/6281234567890" class="btn btn-gold">Konsultasi Gratis Sekarang</a>
+        <a href="#portofolio" class="btn btn-outline-light">Lihat Portofolio</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>1.200+</b><span>CV berhasil dibuat</span></div>
+        <div class="stat"><b>4,9/5</b><span>Rating dari klien</span></div>
+        <div class="stat"><b>1–3 Hari</b><span>Waktu pengerjaan</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="scan-card">
+        <div class="scan-line"></div>
+        <div class="doc-top">
+          <div class="doc-avatar"></div>
+          <div class="doc-lines">
+            <div class="doc-line w60"></div>
+            <div class="doc-line w40"></div>
+          </div>
+        </div>
+        <div class="doc-body">
+          <div class="doc-section-title"></div>
+          <div class="doc-block w90"></div>
+          <div class="doc-block w70"></div>
+          <div class="doc-section-title"></div>
+          <div class="doc-block w80"></div>
+          <div class="doc-block w50"></div>
+          <div class="doc-section-title"></div>
+          <div class="doc-block w70"></div>
+          <div class="doc-block w90"></div>
+        </div>
+        <div class="stamp"><span>LOLOS<br>ATS</span></div>
+        <div class="float-badge b1"><span class="dot"></span> Diperiksa HRD</div>
+        <div class="float-badge b2">⭐ 4,9 dari 500+ ulasan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="kenapa">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Kenapa AYOCV</span>
+      <h2>Dibuat untuk Lolos Seleksi, Bukan Sekadar Terlihat Rapi</h2>
+      <p>Setiap CV kami dirancang berdasarkan standar rekrutmen perusahaan modern — mulai dari sistem penyaringan otomatis hingga penilaian HRD secara langsung.</p>
+    </div>
+    <div class="value-grid">
+      <div class="value-card reveal">
+        <div class="value-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#ddbd57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#ddbd57" stroke-width="2"/></svg>
+        </div>
+        <h3>ATS-Friendly</h3>
+        <p>Format dan struktur CV dioptimalkan agar lolos sistem penyaringan otomatis perusahaan sebelum dibaca manusia.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 4v4M12 16v4M4 12h4M16 12h4" stroke="#ddbd57" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="3" stroke="#ddbd57" stroke-width="2"/></svg>
+        </div>
+        <h3>Ditulis Profesional</h3>
+        <p>Dikerjakan langsung oleh praktisi HRD dan penulis karier berpengalaman, bukan template generik.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3" stroke="#ddbd57" stroke-width="2" stroke-linecap="round"/><path d="M18 3v4h-4M6 21v-4h4" stroke="#ddbd57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Revisi Tanpa Batas</h3>
+        <p>Hingga 3x revisi menyeluruh tanpa biaya tambahan, sampai kamu benar-benar puas dengan hasilnya.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" stroke="#ddbd57" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Cepat & Tepat</h3>
+        <p>Proses pengerjaan hanya 1–3 hari kerja, tanpa mengorbankan kualitas dan ketelitian isi CV.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="wrap section">
+    <div class="section-head center">
+      <span class="eyebrow" style="color:var(--gold-400);">Cara Kerja</span>
+      <h2>Empat Langkah Menuju CV yang Siap Kerja</h2>
+      <p>Proses yang jelas dan terkontrol, dari konsultasi awal sampai CV kamu siap dikirim ke perusahaan impian.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <div class="num">01</div>
+        <h3>Konsultasi Awal</h3>
+        <p>Ceritakan latar belakang, pengalaman, dan posisi yang kamu tuju lewat chat WhatsApp.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="num">02</div>
+        <h3>Penulisan CV</h3>
+        <p>Tim kami menyusun CV, cover letter, atau profil LinkedIn sesuai paket yang dipilih.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="num">03</div>
+        <h3>Revisi Bersama</h3>
+        <p>Kamu tinjau hasilnya dan ajukan revisi hingga 3x sampai benar-benar sesuai.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="num">04</div>
+        <h3>Siap Dikirim</h3>
+        <p>File final dalam format PDF & Word, siap dilampirkan ke lamaran kerja mana pun.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="portofolio">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Hasil Kerja Kami</span>
+      <h2>Transformasi Sebelum & Sesudah</h2>
+      <p>Lihat bagaimana kami mengubah CV yang berantakan menjadi dokumen yang rapi, terstruktur, dan mudah dibaca HRD.</p>
+    </div>
+    <div class="folio-grid">
+
+      <div class="folio-card reveal">
+        <div class="folio-stage">
+          <span class="folio-tag">Fresh Graduate</span>
+          <div class="mini-doc before">
+            <div class="m-row"><div class="m-photo"></div>
+              <div style="flex:1;">
+                <div class="m-block dark messy1" style="margin-bottom:6px;"></div>
+                <div class="m-block messy2"></div>
+              </div>
+            </div>
+            <div class="m-block messy3" style="margin-top:14px;"></div>
+            <div class="m-block messy4"></div>
+            <div class="m-block messy1"></div>
+            <div class="m-block messy5"></div>
+            <div class="m-block messy3"></div>
+          </div>
+          <div class="mini-doc after">
+            <div class="m-head"><div class="m-photo"></div>
+              <div style="flex:1;"><div class="m-name"></div><div class="m-role"></div></div>
+            </div>
+            <div class="m-sec"></div>
+            <div class="m-line w95"></div><div class="m-line w80"></div>
+            <div class="m-sec"></div>
+            <div class="m-line w65"></div><div class="m-line w95"></div>
+          </div>
+        </div>
+        <div class="folio-info">
+          <h4>Lulusan Baru — Posisi Marketing</h4>
+          <p>CV padat teks disusun ulang jadi ringkas & terarah.</p>
+          <button class="folio-toggle" onclick="this.closest('.folio-card').classList.toggle('show-after')">
+            <span class="ico">↻</span> Lihat versi lain
+          </button>
+        </div>
+      </div>
+
+      <div class="folio-card reveal">
+        <div class="folio-stage">
+          <span class="folio-tag">Profesional</span>
+          <div class="mini-doc before">
+            <div class="m-row"><div class="m-photo"></div>
+              <div style="flex:1;">
+                <div class="m-block dark messy2" style="margin-bottom:6px;"></div>
+                <div class="m-block messy4"></div>
+              </div>
+            </div>
+            <div class="m-block messy1" style="margin-top:14px;"></div>
+            <div class="m-block messy5"></div>
+            <div class="m-block messy3"></div>
+            <div class="m-block messy2"></div>
+            <div class="m-block messy4"></div>
+          </div>
+          <div class="mini-doc after">
+            <div class="m-head"><div class="m-photo"></div>
+              <div style="flex:1;"><div class="m-name"></div><div class="m-role"></div></div>
+            </div>
+            <div class="m-sec"></div>
+            <div class="m-line w80"></div><div class="m-line w65"></div>
+            <div class="m-sec"></div>
+            <div class="m-line w95"></div><div class="m-line w80"></div>
+          </div>
+        </div>
+        <div class="folio-info">
+          <h4>Staf Keuangan — 4 Tahun Pengalaman</h4>
+          <p>Pencapaian kerja ditonjolkan dengan angka & hasil terukur.</p>
+          <button class="folio-toggle" onclick="this.closest('.folio-card').classList.toggle('show-after')">
+            <span class="ico">↻</span> Lihat versi lain
+          </button>
+        </div>
+      </div>
+
+      <div class="folio-card reveal">
+        <div class="folio-stage">
+          <span class="folio-tag">Career Switcher</span>
+          <div class="mini-doc before">
+            <div class="m-row"><div class="m-photo"></div>
+              <div style="flex:1;">
+                <div class="m-block dark messy3" style="margin-bottom:6px;"></div>
+                <div class="m-block messy1"></div>
+              </div>
+            </div>
+            <div class="m-block messy5" style="margin-top:14px;"></div>
+            <div class="m-block messy2"></div>
+            <div class="m-block messy4"></div>
+            <div class="m-block messy3"></div>
+            <div class="m-block messy1"></div>
+          </div>
+          <div class="mini-doc after">
+            <div class="m-head"><div class="m-photo"></div>
+              <div style="flex:1;"><div class="m-name"></div><div class="m-role"></div></div>
+            </div>
+            <div class="m-sec"></div>
+            <div class="m-line w65"></div><div class="m-line w95"></div>
+            <div class="m-sec"></div>
+            <div class="m-line w80"></div><div class="m-line w65"></div>
+          </div>
+        </div>
+        <div class="folio-info">
+          <h4>Alih Karier ke Digital Marketing</h4>
+          <p>Pengalaman lama dipetakan ulang agar relevan dengan bidang baru.</p>
+          <button class="folio-toggle" onclick="this.closest('.folio-card').classList.toggle('show-after')">
+            <span class="ico">↻</span> Lihat versi lain
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="harga" style="background:var(--paper);">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Paket Layanan</span>
+      <h2>Pilih Paket Sesuai Kebutuhan Kariermu</h2>
+      <p>Semua paket sudah termasuk revisi dan pendampingan lewat chat, tanpa biaya tersembunyi.</p>
+    </div>
+    <div class="price-grid">
+
+      <div class="price-card reveal">
+        <div class="price-name">Basic</div>
+        <div class="price-amount">Rp150rb <span>/ paket</span></div>
+        <p class="price-desc">Untuk kamu yang butuh CV profesional secara cepat.</p>
+        <ul class="price-list">
+          <li><span class="check">✓</span> 1 CV ATS-Friendly</li>
+          <li><span class="check">✓</span> Desain 1 pilihan template</li>
+          <li><span class="check">✓</span> Revisi 1x</li>
+          <li><span class="check">✓</span> File PDF & Word</li>
+          <li><span class="check">✓</span> Pengerjaan 2–3 hari</li>
+        </ul>
+        <a href="https://wa.me/6281234567890?text=Halo%20AYOCV%2C%20saya%20mau%20pesan%20Paket%20Basic" class="btn btn-outline-navy btn-block">Pesan Sekarang</a>
+      </div>
+
+      <div class="price-card featured reveal">
+        <span class="price-badge">Paling Laris</span>
+        <div class="price-name">Premium</div>
+        <div class="price-amount">Rp350rb <span>/ paket</span></div>
+        <p class="price-desc">Paket lengkap untuk melamar lebih percaya diri.</p>
+        <ul class="price-list">
+          <li><span class="check">✓</span> 1 CV ATS-Friendly</li>
+          <li><span class="check">✓</span> Cover Letter khusus per lamaran</li>
+          <li><span class="check">✓</span> Optimasi Profil LinkedIn</li>
+          <li><span class="check">✓</span> Revisi hingga 3x</li>
+          <li><span class="check">✓</span> Pengerjaan 1–2 hari</li>
+        </ul>
+        <a href="https://wa.me/6281234567890?text=Halo%20AYOCV%2C%20saya%20mau%20pesan%20Paket%20Premium" class="btn btn-gold btn-block">Pesan Sekarang</a>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="price-name">Executive</div>
+        <div class="price-amount">Rp650rb <span>/ paket</span></div>
+        <p class="price-desc">Untuk profesional yang menargetkan posisi senior.</p>
+        <ul class="price-list">
+          <li><span class="check">✓</span> Semua fasilitas Paket Premium</li>
+          <li><span class="check">✓</span> Konsultasi karier 1-on-1 (60 menit)</li>
+          <li><span class="check">✓</span> Strategi wawancara kerja</li>
+          <li><span class="check">✓</span> Revisi tanpa batas 14 hari</li>
+          <li><span class="check">✓</span> Prioritas pengerjaan 1 hari</li>
+        </ul>
+        <a href="https://wa.me/6281234567890?text=Halo%20AYOCV%2C%20saya%20mau%20pesan%20Paket%20Executive" class="btn btn-outline-navy btn-block">Pesan Sekarang</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="testi-band" id="testimoni">
+  <div class="wrap section">
+    <div class="section-head center">
+      <span class="eyebrow" style="color:var(--gold-400);">Kata Mereka</span>
+      <h2>Klien yang Sudah Merasakan Hasilnya</h2>
+      <p>Beberapa cerita dari klien AYOCV yang berhasil melangkah lebih dekat ke pekerjaan impian.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Berkat AYOCV, saya langsung dipanggil interview di 3 perusahaan ternama dalam waktu dua minggu!</p>
+        <div class="testi-person">
+          <div class="testi-avatar">RA</div>
+          <div><div class="name">Rania A.</div><div class="role">Fresh Graduate, Universitas Airlangga</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">CV lama saya kaku dan penuh teks. Setelah dibuat ulang, rasanya jauh lebih profesional dan enak dibaca.</p>
+        <div class="testi-person">
+          <div class="testi-avatar">DH</div>
+          <div><div class="name">Dimas H.</div><div class="role">Staf Finance, 4 tahun pengalaman</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Prosesnya cepat, tim AYOCV juga sabar banget waktu saya minta revisi berkali-kali. Sangat direkomendasikan.</p>
+        <div class="testi-person">
+          <div class="testi-avatar">SP</div>
+          <div><div class="name">Siti P.</div><div class="role">Career Switcher ke Digital Marketing</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Paket Premium worth it — LinkedIn saya juga ikut dioptimasi, recruiter jadi lebih sering menghubungi.</p>
+        <div class="testi-person">
+          <div class="testi-avatar">NF</div>
+          <div><div class="name">Nadia F.</div><div class="role">Content Specialist</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Awalnya ragu pakai jasa CV, ternyata hasilnya jauh melebihi ekspektasi. Harganya juga ramah kantong mahasiswa.</p>
+        <div class="testi-person">
+          <div class="testi-avatar">MI</div>
+          <div><div class="name">Muhammad I.</div><div class="role">Mahasiswa Tingkat Akhir</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Konsultasi 1-on-1 di Paket Executive benar-benar membantu saya menyiapkan strategi wawancara.</p>
+        <div class="testi-person">
+          <div class="testi-avatar">YK</div>
+          <div><div class="name">Yuni K.</div><div class="role">Kandidat Manajer Operasional</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Pertanyaan Umum</span>
+      <h2>Masih Ada yang Ingin Ditanyakan?</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">Berapa lama proses pembuatan CV? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Paket Basic dan Premium selesai dalam 1–3 hari kerja, sedangkan Paket Executive mendapat prioritas pengerjaan dalam 1 hari kerja setelah data lengkap kami terima.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">Apakah data pribadi saya aman? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Aman. Data hanya digunakan untuk keperluan penulisan CV dan tidak akan dibagikan ke pihak ketiga mana pun tanpa izin kamu.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">Bagaimana cara melakukan pemesanan? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Klik tombol "Konsultasi Gratis", pilih paket yang sesuai, kirim data dan pengalaman kerjamu, lalu tim kami akan mulai proses penulisan.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">Metode pembayaran apa saja yang diterima? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Kami menerima transfer bank dan e-wallet populer. Detail pembayaran akan dikirim setelah paket dan kebutuhanmu dikonfirmasi lewat WhatsApp.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">Apakah ada garansi jika belum puas? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Ya. Setiap paket sudah termasuk kuota revisi — jika dalam kuota tersebut hasilnya belum sesuai, kamu berhak meminta penyesuaian lebih lanjut.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="cta-banner reveal">
+      <div>
+        <h3>Siap Membuat CV yang Layak Dilirik HRD?</h3>
+        <p>Konsultasikan kebutuhanmu sekarang, gratis dan tanpa komitmen.</p>
+      </div>
+      <a href="https://wa.me/6281234567890" class="btn btn-gold">Chat via WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand"><span class="mark">AY</span>AYOCV</div>
+        <p>Jasa pembuatan CV, Cover Letter, dan optimasi LinkedIn Profile untuk membantumu melangkah lebih dekat ke karier impian.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="TikTok">TT</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Navigasi</h5>
+        <ul>
+          <li><a href="#kenapa">Kenapa Kami</a></li>
+          <li><a href="#portofolio">Portofolio</a></li>
+          <li><a href="#harga">Harga</a></li>
+          <li><a href="#testimoni">Testimoni</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Layanan</h5>
+        <ul>
+          <li><a href="#harga">Paket Basic</a></li>
+          <li><a href="#harga">Paket Premium</a></li>
+          <li><a href="#harga">Paket Executive</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Kontak</h5>
+        <ul>
+          <li><a href="https://wa.me/6281234567890">WhatsApp: +62 812-3456-7890</a></li>
+          <li><a href="mailto:halo@ayocv.id">halo@ayocv.id</a></li>
+          <li>Jakarta, Indonesia</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 AYOCV. Seluruh hak cipta dilindungi.</span>
+      <span>Dibuat dengan dedikasi untuk karier yang lebih baik.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/6281234567890" class="wa-float" aria-label="Chat WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.09-1.33A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.28 1.18-1.77 1.24-.45.06-1.02.09-1.65-.1-.38-.12-.87-.28-1.5-.55-2.64-1.14-4.36-3.8-4.5-3.98-.13-.18-1.08-1.44-1.08-2.74 0-1.3.68-1.94.92-2.2.24-.26.53-.33.7-.33.18 0 .35 0 .5.01.16.01.38-.06.6.46.22.53.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.13.29-.26.44-.13.16-.28.35-.4.47-.13.13-.27.27-.12.53.16.26.7 1.15 1.5 1.86 1.03.92 1.9 1.2 2.16 1.34.26.13.41.11.56-.07.16-.18.66-.77.84-1.03.18-.26.35-.22.6-.13.24.09 1.55.73 1.82.86.26.13.44.2.5.31.07.12.07.66-.15 1.28z"/></svg>
+</a>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // FAQ accordion
+  function toggleFaq(btn){
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  }
+
+  // Mobile nav (simple show/hide fallback via native anchor scroll; toggle not required for core function)
+</script>
+
+</body>
+</html>
+
